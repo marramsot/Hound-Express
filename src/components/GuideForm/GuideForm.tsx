@@ -1,10 +1,18 @@
+
 import type { Guide, EstadoGuia } from '../../types/Guide'
 import { useState } from 'react'
-interface GuideFormProps {
-    guides: Guide[]
-    onAddGuide: (guide: Guide) => void
-}
-function GuideForm({ guides, onAddGuide }: GuideFormProps) {
+import { useSelector, useDispatch } from 'react-redux'
+import type { RootState, AppDispatch } from '../../store/store'
+import { addGuide } from '../../store/guidesSlice'
+
+
+function GuideForm() {
+  // Obtenemos las guías almacenadas en Redux.
+  const guides = useSelector((state: RootState) => state.guides)
+
+  // Preparamos dispatch para ejecutar acciones.
+  const dispatch = useDispatch<AppDispatch>()
+
     const [errors, setErrors] = useState({
         numeroGuia: '',
         origen: '',
@@ -64,7 +72,8 @@ function GuideForm({ guides, onAddGuide }: GuideFormProps) {
             estado,
             historial: []
             }
-        onAddGuide(newGuide)
+       // Registramos la nueva guía mediante Redux.
+        dispatch(addGuide(newGuide))
         form.reset()
             setErrors({
             numeroGuia: '',

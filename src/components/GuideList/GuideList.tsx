@@ -1,31 +1,23 @@
 import type { Guide } from '../../types/Guide'
 import { useState } from 'react'
-interface GuideListProps {
-  guides: Guide[]
-    // Función que recibe el número de guía y modifica su estado
-  onChangeStatus: (numeroGuia: number) => void
-}
+import modificarImg from '../../../img/modificar.png'
+import { useSelector, useDispatch } from 'react-redux'
+import type { RootState, AppDispatch } from '../../store/store'
+import { updateGuideStatus } from '../../store/guidesSlice'
 
-function GuideList({ guides, onChangeStatus }: GuideListProps) {
+
+
+function GuideList() {
+  // Obtenemos las guías desde el store de Redux.
+  const guides = useSelector((state: RootState) => state.guides)
+
+  // Preparamos dispatch para actualizar el estado de las guías.
+  const dispatch = useDispatch<AppDispatch>()
+
+  // Guardamos la guía seleccionada para mostrar su historial.
+
     const [selectedGuide, setSelectedGuide] = useState<Guide | null>(null)//para usar una ventada para el historial de guias
-    // Muestra los cambios de estado de una guía en un alert
-   /* const showHistory = (guide: Guide) => {
-        // Si la guía no tiene movimientos, mostramos un aviso
-        if (guide.historial.length === 0) {
-            alert('Esta guía no tiene actualizaciones')
-            return
-        }
-        // Creamos el encabezado del mensaje
-        let mensaje = `Historial de la guía: ${guide.numeroGuia}\n\n`
-        // Recorremos cada movimiento guardado en el historial
-        guide.historial.forEach((movimiento) => {
-            mensaje += `Fecha: ${movimiento.fechaCambio}\n`
-            mensaje += `De: ${movimiento.estadoAnterior}\n`
-            mensaje += `A: ${movimiento.estadoNuevo}\n\n`
-        })
-        // Mostramos el historial completo
-        alert(mensaje)
-    }*/
+  
     const showHistory = (guide: Guide) => {
         setSelectedGuide(guide)
     }
@@ -60,7 +52,16 @@ function GuideList({ guides, onChangeStatus }: GuideListProps) {
                         <td data-titulo="Destino">{guide.destino}</td>
                         <td data-titulo="Última actualización">{guide.fecha}</td>
                         {/* Icono para cambiar el estado de la guía */}
-                        <td data-titulo="Modificar estado"><img src="/img/modificar.png" alt="Modificar estado" className="btnMod" onClick={() => onChangeStatus(guide.numeroGuia)}/> </td>
+                        
+                        <td data-titulo="Modificar estado">
+                          <img
+                            src={modificarImg}
+                            alt="Modificar estado"
+                            className="btnMod"
+                            onClick={() => dispatch(updateGuideStatus(guide.numeroGuia))}
+                          />
+                        </td>
+
                         {/* Botón del historial: lo conectaremos después */}
                         <td data-titulo="Historial"><button type="button" className="btnHistorial" onClick={() => showHistory(guide)}>Mostrar historial</button></td>
                         </tr>

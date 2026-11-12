@@ -1,10 +1,12 @@
-import type { Guide } from '../../types/Guide'
-// Definimos los datos que recibirá el componente
-interface StatusPanelProps {
-  guides: Guide[]
-}
-// Recibimos el arreglo de guías desde App.tsx
-function StatusPanel({ guides }: StatusPanelProps) {
+
+import { useSelector } from 'react-redux'
+import type { RootState } from '../../store/store'
+
+// Consultamos las guías directamente desde Redux.
+function StatusPanel() {
+  // Obtenemos el arreglo de guías del estado global.
+  const guides = useSelector((state: RootState) => state.guides)
+
   // Contamos todas las guías registradas
   const totalGuias = guides.length
   // Contamos las guías cuyo estado es "Pendiente"
