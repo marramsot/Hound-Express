@@ -1,67 +1,106 @@
 function Footer() {
   return (
     <footer>
-      <section className="footer-blue">
+      <div className="footer-blue">
 
         {/* Logotipo y redes sociales */}
-        <article className="footer-blue__media">
+        <section className="footer-blue__media">
           <img
             src="/img/logoAzulBlancoHE.png"
-            alt="logo-sky"
+            alt="Logotipo de Hound Express"
             id="logo-sky"
           />
 
           <div className="media__social-media">
             <a
-              href="https://www.instagram.com/hound.express/?igsh=OGQ5ZDc2ODk2ZA%3D%3D#"
+              href="https://www.instagram.com/hound.express/"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Hound Express en Instagram"
             >
-              <img src="/img/instagram.png" alt="instagram" />
+              <img src="/img/instagram.png" alt="" />
             </a>
 
             <a
               href="https://www.linkedin.com/company/hound-express/"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Hound Express en LinkedIn"
             >
-              <img src="/img/linkedin.png" alt="linkedin" />
+              <img src="/img/linkedin.png" alt="" />
             </a>
 
             <a
-              href="https://www.facebook.com/houndexpress?mibextid=kFxxJD"
+              href="https://www.facebook.com/houndexpress"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Hound Express en Facebook"
             >
-              <img src="/img/facebook.png" alt="facebook" />
+              <img src="/img/facebook.png" alt="" />
             </a>
           </div>
-        </article>
+
+          <p>
+            Soluciones de logística, tecnología y comercio
+            internacional.
+          </p>
+        </section>
+
+        {/* Enlaces de navegación */}
+        <nav
+          className="footer-blue__enlaces"
+          aria-label="Navegación del pie de página"
+        >
+          <h2>Enlaces rápidos</h2>
+
+          <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#registro">Registro de guías</a></li>
+            <li><a href="#estado-general">Estado general</a></li>
+            <li><a href="#lista-guias">Lista de guías</a></li>
+          </ul>
+        </nav>
 
         {/* Información de contacto */}
-        <article className="footer-blue__info">
-          <h2>Contáctanos</h2>
+        <section className="footer-blue__info">
+          <h2>Servicio al cliente</h2>
 
-          <h4>Horarios</h4>
+          <h3>Horarios</h3>
           <p>Lunes a viernes de 9:00 a 18:00 hrs.</p>
           <p>Sábados de 9:00 a 13:00 hrs.</p>
-          <h4>México</h4>
-          <p>+52(55)4000 1920</p>
-          <i className="fa-solid fa-envelope"></i>
-          <label>sclientes1@hound-express.com</label>
 
-          <h4>USA</h4>
-          <p>+1(95)6568 3443</p>
-          <i className="fa-solid fa-envelope"></i>
-          <label>cslaredo1@hound-express.com</label>
-        </article>
-      </section>
+          <h3>México</h3>
+          <p>
+            <a href="tel:+525540001920">
+              +52 (55) 4000 1920
+            </a>
+          </p>
+          <p>
+            <a href="mailto:sclientes1@hound-express.com">
+              sclientes1@hound-express.com
+            </a>
+          </p>
+
+          <h3>Estados Unidos</h3>
+          <p>
+            <a href="tel:+19565683443">
+              +1 (956) 568 3443
+            </a>
+          </p>
+          <p>
+            <a href="mailto:cslaredo1@hound-express.com">
+              cslaredo1@hound-express.com
+            </a>
+          </p>
+        </section>
+      </div>
 
       {/* Derechos de autor */}
       <div className="copy">
         <p>
           <small>
-            Copyright © 2025 Hound Express. Todos los derechos reservados.
+            Copyright © 2025 Hound Express.
+            Todos los derechos reservados.
           </small>
         </p>
       </div>

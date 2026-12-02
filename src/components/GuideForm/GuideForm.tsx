@@ -5,13 +5,12 @@ import { useSelector, useDispatch } from 'react-redux'
 import type { RootState, AppDispatch } from '../../store/store'
 import { addGuide } from '../../store/guidesSlice'
 
-
 function GuideForm() {
-  // Obtenemos las guías almacenadas en Redux.
-  const guides = useSelector((state: RootState) => state.guides)
+    // Obtenemos las guías almacenadas en Redux.
+    const guides = useSelector((state: RootState) => state.guides)
 
-  // Preparamos dispatch para ejecutar acciones.
-  const dispatch = useDispatch<AppDispatch>()
+    // Preparamos dispatch para ejecutar acciones.
+    const dispatch = useDispatch<AppDispatch>()
 
     const [errors, setErrors] = useState({
         numeroGuia: '',
@@ -21,31 +20,41 @@ function GuideForm() {
         fecha: '',
         estado: '',
     })
+
     const today = new Date().toLocaleDateString('en-CA')
+
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-        event.preventDefault() //evita que se recargue la página
+        event.preventDefault()
+
         const form = event.currentTarget
         const formData = new FormData(form)
-        const numeroGuia = Number(formData.get('n-guia'))//convierte a número lo que tenemos escrito en el campo número de guía
+
+        const numeroGuia = Number(formData.get('n-guia'))
         const origen = String(formData.get('origen'))
         const destino = String(formData.get('destino'))
         const destinatario = String(formData.get('destinatario'))
         const fecha = String(formData.get('fecha'))
-        const estadoSeleccionado = formData.get('status')?.toString()//obtiene el valor del formulario
-        //contiene los 3 estados válidos
+        const estadoSeleccionado = formData.get('status')?.toString()
+
+        // Contiene los 3 estados válidos.
         const estadosPermitidos: EstadoGuia[] = [
             'Pendiente',
             'En tránsito',
             'Entregado'
         ]
-        //busca una coincidencia
+
+        // Busca una coincidencia.
         const estado = estadosPermitidos.find(
             estado => estado === estadoSeleccionado
         )
-        //revisa los elementos del arreglo y regresa true si el número de guía ya existe
-        const guiaExiste = guides.some(guide => guide.numeroGuia === numeroGuia)
-        //si falta algún dato no registramos ninguna guía
-       const newErrors = {
+
+        // Revisa si el número de guía ya existe.
+        const guiaExiste = guides.some(
+            guide => guide.numeroGuia === numeroGuia
+        )
+
+        // Si falta algún dato no registramos ninguna guía.
+        const newErrors = {
             numeroGuia: !numeroGuia
                 ? 'Ingresa un número de guía'
                 : guiaExiste
@@ -60,9 +69,10 @@ function GuideForm() {
 
         setErrors(newErrors)
 
-         if (Object.values(newErrors).some(error => error) || !estado) {
+        if (Object.values(newErrors).some(error => error) || !estado) {
             return
         }
+
         const newGuide: Guide = {
             numeroGuia,
             origen,
@@ -71,11 +81,14 @@ function GuideForm() {
             fecha,
             estado,
             historial: []
-            }
-       // Registramos la nueva guía mediante Redux.
+        }
+
+        // Registramos la nueva guía mediante Redux.
         dispatch(addGuide(newGuide))
+
         form.reset()
-            setErrors({
+
+        setErrors({
             numeroGuia: '',
             origen: '',
             destino: '',
@@ -84,18 +97,52 @@ function GuideForm() {
             estado: '',
         })
     }
-    
-    return(
-        <article id="registro" className="container__registro">
-            <form id="registerform" autoComplete="off" onSubmit={handleSubmit}>
+
+    return (
+        <article
+            id="registro"
+            className="container__registro"
+            aria-labelledby="titulo-registro"
+        >
+            <h2 id="titulo-registro">Registro de Guías</h2>
+
+            <form
+                id="registerform"
+                autoComplete="off"
+                onSubmit={handleSubmit}
+            >
                 <div className="campo">
                     <label htmlFor="n-guia">Número de guía</label>
-                    <input placeholder="Número de guía"  type="text" name="n-guia" id="n-guia"/>
-                    {errors.numeroGuia && (<><img id="imgguia" className="error-img" src="/img/error.png" alt="Error"/><span className="error-message">{errors.numeroGuia}</span></>)}
+
+                    <input
+                        placeholder="Número de guía"
+                        type="text"
+                        name="n-guia"
+                        id="n-guia"
+                        aria-invalid={!!errors.numeroGuia}
+                        aria-describedby={errors.numeroGuia ? 'error-guia' : undefined}
+                    />
+
+                    {errors.numeroGuia && (
+                        <span
+                            id="error-guia"
+                            className="error-message"
+                            role="alert"
+                        >
+                            {errors.numeroGuia}
+                        </span>
+                    )}
                 </div>
+
                 <div className="campo">
                     <label htmlFor="origen">Origen</label>
-                    <select  name="origen" id="origen">
+
+                    <select
+                        name="origen"
+                        id="origen"
+                        aria-invalid={!!errors.origen}
+                        aria-describedby={errors.origen ? 'error-origen' : undefined}
+                    >
                         <option value="">Selecciona el origen</option>
                         <option value="Aguascalientes">Aguascalientes</option>
                         <option value="Baja California">Baja California</option>
@@ -121,7 +168,7 @@ function GuideForm() {
                         <option value="Queretaro">Querétaro</option>
                         <option value="Quintana Roo">Quintana Roo</option>
                         <option value="San Luis Potosí">San Luis Potosí</option>
-                        <option value="Sinaloa">Sinalóa</option>
+                        <option value="Sinaloa">Sinaloa</option>
                         <option value="Sonora">Sonora</option>
                         <option value="Tabasco">Tabasco</option>
                         <option value="Tamaulipas">Tamaulipas</option>
@@ -130,11 +177,27 @@ function GuideForm() {
                         <option value="Yucatán">Yucatán</option>
                         <option value="Zacatecas">Zacatecas</option>
                     </select>
-                     {errors.origen && (<><img className="error-img" src="/img/error.png" alt="Error"/><span className="error-message">{errors.origen}</span></>)}
+
+                    {errors.origen && (
+                        <span
+                            id="error-origen"
+                            className="error-message"
+                            role="alert"
+                        >
+                            {errors.origen}
+                        </span>
+                    )}
                 </div>
+
                 <div className="campo">
                     <label htmlFor="destino">Destino</label>
-                    <select name="destino" id="destino">
+
+                    <select
+                        name="destino"
+                        id="destino"
+                        aria-invalid={!!errors.destino}
+                        aria-describedby={errors.destino ? 'error-destino' : undefined}
+                    >
                         <option value="">Selecciona el destino</option>
                         <option value="Aguascalientes">Aguascalientes</option>
                         <option value="Baja California">Baja California</option>
@@ -160,7 +223,7 @@ function GuideForm() {
                         <option value="Queretaro">Querétaro</option>
                         <option value="Quintana Roo">Quintana Roo</option>
                         <option value="San Luis Potosí">San Luis Potosí</option>
-                        <option value="Sinaloa">Sinalóa</option>
+                        <option value="Sinaloa">Sinaloa</option>
                         <option value="Sonora">Sonora</option>
                         <option value="Tabasco">Tabasco</option>
                         <option value="Tamaulipas">Tamaulipas</option>
@@ -169,48 +232,131 @@ function GuideForm() {
                         <option value="Yucatán">Yucatán</option>
                         <option value="Zacatecas">Zacatecas</option>
                     </select>
-                    {errors.destino && (<> <img className="error-img" src="/img/error.png" alt="Error"/><span className='error-message'>{errors.destino}</span></>)}
+
+                    {errors.destino && (
+                        <span
+                            id="error-destino"
+                            className="error-message"
+                            role="alert"
+                        >
+                            {errors.destino}
+                        </span>
+                    )}
                 </div>
+
                 <div className="campo">
                     <label htmlFor="destname">Destinatario</label>
-                    <input type="text" placeholder="Nombre del destinatario" name="destinatario" id="destname"/>
-                    {errors.destinatario && (<><img className="error-img" src="/img/error.png" alt="Error"/><span className='error-message'>{errors.destinatario}</span></>)} 
+
+                    <input
+                        type="text"
+                        placeholder="Nombre del destinatario"
+                        name="destinatario"
+                        id="destname"
+                        aria-invalid={!!errors.destinatario}
+                        aria-describedby={errors.destinatario ? 'error-destinatario' : undefined}
+                    />
+
+                    {errors.destinatario && (
+                        <span
+                            id="error-destinatario"
+                            className="error-message"
+                            role="alert"
+                        >
+                            {errors.destinatario}
+                        </span>
+                    )}
                 </div>
+
                 <div className="campo">
                     <label htmlFor="fecha">Fecha de creación</label>
-                    <input type="date" name= "fecha" id="fecha" max={today} />
-                     {errors.fecha && (<><img className="error-img" src="/img/error.png"/><span className='error-message'>{errors.fecha}</span></> )}
+
+                    <input
+                        type="date"
+                        name="fecha"
+                        id="fecha"
+                        max={today}
+                        aria-invalid={!!errors.fecha}
+                        aria-describedby={errors.fecha ? 'error-fecha' : undefined}
+                    />
+
+                    {errors.fecha && (
+                        <span
+                            id="error-fecha"
+                            className="error-message"
+                            role="alert"
+                        >
+                            {errors.fecha}
+                        </span>
+                    )}
                 </div>
-               <div className="campo--radio">
+
+                <fieldset
+                    className="campo--radio"
+                    aria-describedby={errors.estado ? 'error-estado' : undefined}
+                >
+                    <legend>Estado del paquete</legend>
+
                     <div className="opciones-radio">
-                        <label htmlFor="status">Estado del paquete</label>
-
                         <div className="opcion-radio">
-                        <input type="radio" name="status" id="pendiente" value="Pendiente" />
-                        <label htmlFor="pendiente" id="label-p">Pendiente</label>
+                            <input
+                                type="radio"
+                                name="status"
+                                id="pendiente"
+                                value="Pendiente"
+                                aria-invalid={!!errors.estado}
+                            />
+
+                            <label htmlFor="pendiente" id="label-p">
+                                Pendiente
+                            </label>
                         </div>
 
                         <div className="opcion-radio">
-                        <input type="radio" name="status" id="transito" value="En tránsito" />
-                        <label htmlFor="transito" id="label-t">En tránsito</label>
+                            <input
+                                type="radio"
+                                name="status"
+                                id="transito"
+                                value="En tránsito"
+                                aria-invalid={!!errors.estado}
+                            />
+
+                            <label htmlFor="transito" id="label-t">
+                                En tránsito
+                            </label>
                         </div>
 
                         <div className="opcion-radio">
-                        <input type="radio" name="status" id="entregado" value="Entregado" />
-                        <label htmlFor="entregado" id="label-e">Entregado</label>
+                            <input
+                                type="radio"
+                                name="status"
+                                id="entregado"
+                                value="Entregado"
+                                aria-invalid={!!errors.estado}
+                            />
+
+                            <label htmlFor="entregado" id="label-e">
+                                Entregado
+                            </label>
                         </div>
                     </div>
 
                     {errors.estado && (
-                        <>
-                        <img className="error-img" src="/img/error.png" />
-                        <span className="error-message">{errors.estado}</span>
-                        </>
+                        <span
+                            id="error-estado"
+                            className="error-message"
+                            role="alert"
+                        >
+                            {errors.estado}
+                        </span>
                     )}
-                </div>
-                <button type="submit" className="btnRegister">Registrar guía</button>
+                </fieldset>
+
+                <button type="submit" className="btnRegister">
+                    Registrar guía
+                </button>
             </form>
         </article>
     )
 }
+
 export default GuideForm
