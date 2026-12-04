@@ -1,3 +1,8 @@
+import logoFooter from '../../../img/logoAzulBlancoHE.png'
+import instagram from '../../../img/instagram.png'
+import linkedin from '../../../img/linkedin.png'
+import facebook from '../../../img/facebook.png'
+
 function Footer() {
   return (
     <footer>
@@ -6,7 +11,7 @@ function Footer() {
         {/* Logotipo y redes sociales */}
         <section className="footer-blue__media">
           <img
-            src="/img/logoAzulBlancoHE.png"
+            src={logoFooter}
             alt="Logotipo de Hound Express"
             id="logo-sky"
           />
@@ -18,7 +23,7 @@ function Footer() {
               rel="noopener noreferrer"
               aria-label="Hound Express en Instagram"
             >
-              <img src="/img/instagram.png" alt="" />
+              <img src={instagram} alt="" />
             </a>
 
             <a
@@ -27,7 +32,7 @@ function Footer() {
               rel="noopener noreferrer"
               aria-label="Hound Express en LinkedIn"
             >
-              <img src="/img/linkedin.png" alt="" />
+              <img src={linkedin} alt="" />
             </a>
 
             <a
@@ -36,7 +41,7 @@ function Footer() {
               rel="noopener noreferrer"
               aria-label="Hound Express en Facebook"
             >
-              <img src="/img/facebook.png" alt="" />
+              <img src={facebook} alt="" />
             </a>
           </div>
 
